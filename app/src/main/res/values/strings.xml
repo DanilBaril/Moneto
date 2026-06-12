@@ -1,0 +1,219 @@
+<resources>
+    <string name="app_name">Moneto</string>
+
+    <!-- comuns -->
+    <string name="name">Nome</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="create">Criar</string>
+    <string name="add">Adicionar</string>
+    <string name="delete">Apagar</string>
+    <string name="back">Voltar</string>
+    <string name="next">Próximo</string>
+    <string name="close">Fechar</string>
+    <string name="type">Tipo</string>
+    <string name="category">Categoria</string>
+    <string name="note_optional">Nota (opcional)</string>
+    <string name="amount">Valor</string>
+    <string name="amount_currency">Valor (%1$s)</string>
+
+    <!-- erros -->
+    <string name="err_name_required">Indica um nome</string>
+    <string name="err_amount_invalid">Valor inválido</string>
+    <string name="err_email_invalid">Email inválido</string>
+    <string name="err_password_short">A password tem de ter pelo menos 6 caracteres</string>
+    <string name="err_name_mandatory">O nome é obrigatório</string>
+    <string name="err_income_negative">O rendimento não pode ser negativo</string>
+    <string name="err_expenses_negative">As despesas não podem ser negativas</string>
+    <string name="err_target_invalid">Objetivo inválido</string>
+    <string name="err_person_required">Indica a pessoa</string>
+
+    <!-- auth -->
+    <string name="auth_login">Entrar</string>
+    <string name="auth_register">Registar</string>
+    <string name="auth_create_account">Criar Conta</string>
+    <string name="auth_have_account">Já tenho conta</string>
+    <string name="auth_create_account_link">Criar conta</string>
+
+    <!-- tabs -->
+    <string name="tab_fluxo">Fluxo</string>
+    <string name="tab_poupancas">Poupanças</string>
+    <string name="tab_dividas">Dívidas</string>
+    <string name="tab_orcamento">Orçamento</string>
+    <string name="tab_dicas">Dicas</string>
+    <string name="tab_subscricoes">Subscrições</string>
+
+    <!-- fluxo top bar -->
+    <string name="settings_title">Definições</string>
+    <string name="friends_title">Amigos</string>
+    <string name="logout">Sair</string>
+
+    <!-- settings -->
+    <string name="settings_welcome">Bem-vindo</string>
+    <string name="settings_onboarding_subtitle">Define o teu perfil para começar</string>
+    <string name="settings_currency">Moeda preferida</string>
+    <string name="settings_income">Rendimento mensal</string>
+    <string name="settings_fixed_expenses">Despesas por categoria</string>
+    <string name="settings_mode_percent">Percentagens</string>
+    <string name="settings_mode_fixed">Valores fixos</string>
+    <string name="settings_auto_generate">Gerar Automaticamente</string>
+    <string name="settings_visibility">Visibilidade do perfil</string>
+    <string name="settings_visibility_sub">Escolhe quem vê cada informação</string>
+    <string name="settings_start">Começar</string>
+    <string name="settings_language">Idioma</string>
+    <string name="lang_pt">Português</string>
+    <string name="lang_en">English</string>
+    <string name="field_currency">Moeda</string>
+    <string name="field_income">Rendimento</string>
+    <string name="vis_public">Público</string>
+    <string name="vis_shared">Amigos</string>
+    <string name="vis_chegado">Chegado</string>
+    <string name="vis_private">Privado</string>
+
+    <!-- orcamento -->
+    <string name="orcamento_monthly_income">Rendimento Mensal</string>
+    <string name="orcamento_spent_month">Gasto este mês: %1$s %2$s</string>
+    <string name="orcamento_available">Disponível: %1$s %2$s</string>
+    <string name="orcamento_subs">Subscrições: %1$s %2$s</string>
+    <string name="orcamento_by_category">Orçamento por categoria</string>
+    <string name="orcamento_expenses">Gastos</string>
+    <string name="orcamento_add_expense">Adicionar gasto</string>
+    <string name="budget_progress">%1$s / %2$s %3$s (%4$d%%)</string>
+    <string name="expense_add_title">Adicionar Gasto</string>
+
+    <!-- dicas -->
+    <string name="dicas_generate">Gerar Dicas com IA</string>
+    <string name="dicas_generating">A gerar dicas...</string>
+    <string name="dicas_ignore">Ignorar</string>
+    <string name="dicas_error">Erro ao gerar dicas: %1$s</string>
+    <string name="dicas_prompt">Sou um utilizador de uma app de gestão de finanças pessoais.\nRendimento mensal: %1$s\nTotal gasto este mês: %2$s\nGastos por categoria: %3$s\n\nDá-me 3 dicas práticas e concisas para reduzir gastos ou melhorar as poupanças.\nResponde em português, apenas com as 3 dicas, uma por linha, sem numeração nem introdução.</string>
+
+    <!-- subscricoes -->
+    <string name="subs_monthly_total">Total mensal: %1$s %2$s</string>
+    <string name="subs_add_title">Adicionar Subscrição</string>
+    <string name="subs_periodicity">Periodicidade</string>
+
+    <!-- poupancas -->
+    <string name="poupancas_title">Poupanças</string>
+    <string name="poupancas_accumulated">Saldo Acumulado</string>
+    <string name="deposit">Depositar</string>
+    <string name="saving_progress">%1$s / %2$s %3$s</string>
+    <string name="saving_deadline">Prazo: %1$s</string>
+    <string name="saving_reached">Objetivo atingido!</string>
+    <string name="saving_expired">Prazo expirado, objetivo não atingido</string>
+    <string name="saving_need_monthly">Poupar %1$s %2$s/mês</string>
+    <string name="saving_possible">É possível chegar a tempo</string>
+    <string name="saving_hard">Difícil com o teu rendimento atual</string>
+    <string name="saving_new_title">Nova Poupança</string>
+    <string name="saving_target">Objetivo</string>
+    <string name="saving_deadline_hint">Prazo (dd/MM/yyyy, opcional)</string>
+    <string name="deposit_title">Depositar em %1$s</string>
+
+    <!-- dividas -->
+    <string name="dividas_title">Dívidas</string>
+    <string name="debt_to_pay">A Pagar</string>
+    <string name="debt_to_receive">A Receber</string>
+    <string name="pay">Pagar</string>
+    <string name="debt_total">Total: %1$s %2$s</string>
+    <string name="debt_paid">Pago: %1$s %2$s</string>
+    <string name="debt_settled">Liquidada</string>
+    <string name="debt_remaining">Restante: %1$s %2$s</string>
+    <string name="debt_new">Nova Dívida</string>
+    <string name="debt_person">Pessoa</string>
+    <string name="debt_date_hint">Data (dd/MM/yyyy)</string>
+    <string name="debt_payment_title">Pagamento - %1$s</string>
+    <string name="register_btn">Registar</string>
+
+    <!-- friends -->
+    <string name="friends_add">Adicionar amigo</string>
+    <string name="friends_add_title">Adicionar Amigo</string>
+    <string name="friends_friend_email">Email do amigo</string>
+    <string name="friends_not_found">Utilizador não encontrado</string>
+    <string name="friends_cant_add_self">Não podes adicionar-te a ti mesmo</string>
+    <string name="friends_added">%1$s adicionado!</string>
+    <string name="friends_requests">Pedidos de Amizade</string>
+    <string name="friends_accept">Aceitar</string>
+    <string name="friends_reject">Rejeitar</string>
+    <string name="friends_no_requests">Sem pedidos</string>
+    <string name="friends_request_sent">Pedido enviado a %1$s!</string>
+    <string name="friends_already_exists">Já existe um pedido ou amizade com este utilizador</string>
+    <string name="friends_sent">Enviado</string>
+    <string name="friend_type_amigo">Amigo</string>
+    <string name="friend_type_chegado">Chegado</string>
+    <string name="profile_make_chegado">Mudar para Chegado</string>
+    <string name="profile_make_amigo">Mudar para Amigo</string>
+
+    <!-- profile -->
+    <string name="profile_title">Perfil</string>
+    <string name="profile_add_friend_info">Adiciona como amigo para ver mais informações.</string>
+    <string name="no_expenses">Sem despesas</string>
+    <string name="no_savings">Sem poupanças</string>
+
+    <!-- categorias -->
+    <string name="food_category">Alimentação</string>
+    <string name="services_category">Serviços</string>
+    <string name="leisure_category">Lazer</string>
+    <string name="unexpected_category">Imprevistos</string>
+    <string name="savings_category">Poupar</string>
+    <string name="other_category">Outro</string>
+    <string name="cat_desc_food">Compras de supermercado, refeições em casa</string>
+    <string name="cat_desc_services">Luz, água, gás, transportes públicos, internet, telemóvel</string>
+    <string name="cat_desc_leisure">Cinema, ginásio, hobbies, refeições fora</string>
+    <string name="cat_desc_unexpected">Emergências, reparações, despesas inesperadas</string>
+    <string name="cat_desc_savings">Poupanças para objetivos e fundo de emergência</string>
+    <string name="new_category">Nova categoria</string>
+    <string name="category_optional">Categoria (opcional)</string>
+    <string name="no_category">Sem categoria</string>
+
+    <!-- orcamento extra -->
+    <string name="extra_this_month">Extra este mês</string>
+    <string name="extra_month_fmt">Extra este mês: %1$s %2$s</string>
+    <string name="extra_only_month">Valor que se aplica apenas a este mês</string>
+    <string name="choose_month">Escolher mês</string>
+    <string name="above">Acima</string>
+    <string name="below">Abaixo</string>
+    <string name="total_fmt">Total: %1$s %2$s</string>
+
+    <!-- dividas extra -->
+    <string name="personal_debt">Pessoal</string>
+    <string name="no_history">Sem histórico</string>
+    <string name="saved_extra">Poupado extra</string>
+    <string name="badly_saved">Valor mal poupado</string>
+    <string name="critical_value">Valor crítico</string>
+
+    <!-- poupancas extra -->
+    <string name="auto_deposit">Auto-Depositar</string>
+    <string name="allocation_fmt">Alocação: %1$s</string>
+    <string name="leftovers">Restos</string>
+    <string name="receive_leftovers">Receber Restos</string>
+    <string name="edit">Editar</string>
+    <string name="ok">OK</string>
+    <string name="saving_target_optional">Objetivo (opcional)</string>
+
+    <!-- tipos de poupanca -->
+    <string name="saving_type_pessoal">Pessoal</string>
+    <string name="saving_type_emergencia">Emergência</string>
+    <string name="saving_type_ferias">Férias</string>
+    <string name="saving_type_outro">Outro</string>
+
+    <!-- periodicidade -->
+    <string name="period_mensal">Mensal</string>
+    <string name="period_anual">Anual</string>
+    <string name="period_semanal">Semanal</string>
+
+    <!-- auth extra -->
+    <string name="confirm_password">Confirmar Password</string>
+    <string name="err_passwords_mismatch">As passwords não coincidem</string>
+
+    <!-- meses -->
+    <string-array name="months_short">
+        <item>Jan</item><item>Fev</item><item>Mar</item><item>Abr</item><item>Mai</item><item>Jun</item>
+        <item>Jul</item><item>Ago</item><item>Set</item><item>Out</item><item>Nov</item><item>Dez</item>
+    </string-array>
+    <string-array name="months_full">
+        <item>Janeiro</item><item>Fevereiro</item><item>Março</item><item>Abril</item><item>Maio</item><item>Junho</item>
+        <item>Julho</item><item>Agosto</item><item>Setembro</item><item>Outubro</item><item>Novembro</item><item>Dezembro</item>
+    </string-array>
+</resources>

@@ -1,0 +1,219 @@
+<resources>
+    <string name="app_name">Moneto</string>
+
+    <!-- common -->
+    <string name="name">Name</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="create">Create</string>
+    <string name="add">Add</string>
+    <string name="delete">Delete</string>
+    <string name="back">Back</string>
+    <string name="next">Next</string>
+    <string name="close">Close</string>
+    <string name="type">Type</string>
+    <string name="category">Category</string>
+    <string name="note_optional">Note (optional)</string>
+    <string name="amount">Amount</string>
+    <string name="amount_currency">Amount (%1$s)</string>
+
+    <!-- errors -->
+    <string name="err_name_required">Enter a name</string>
+    <string name="err_amount_invalid">Invalid amount</string>
+    <string name="err_email_invalid">Invalid email</string>
+    <string name="err_password_short">Password must be at least 6 characters</string>
+    <string name="err_name_mandatory">Name is required</string>
+    <string name="err_income_negative">Income can\'t be negative</string>
+    <string name="err_expenses_negative">Expenses can\'t be negative</string>
+    <string name="err_target_invalid">Invalid goal</string>
+    <string name="err_person_required">Enter the person</string>
+
+    <!-- auth -->
+    <string name="auth_login">Sign in</string>
+    <string name="auth_register">Sign up</string>
+    <string name="auth_create_account">Create Account</string>
+    <string name="auth_have_account">I already have an account</string>
+    <string name="auth_create_account_link">Create account</string>
+
+    <!-- tabs -->
+    <string name="tab_fluxo">Flow</string>
+    <string name="tab_poupancas">Savings</string>
+    <string name="tab_dividas">Debts</string>
+    <string name="tab_orcamento">Budget</string>
+    <string name="tab_dicas">Tips</string>
+    <string name="tab_subscricoes">Subscriptions</string>
+
+    <!-- flow top bar -->
+    <string name="settings_title">Settings</string>
+    <string name="friends_title">Friends</string>
+    <string name="logout">Log out</string>
+
+    <!-- settings -->
+    <string name="settings_welcome">Welcome</string>
+    <string name="settings_onboarding_subtitle">Set up your profile to get started</string>
+    <string name="settings_currency">Preferred currency</string>
+    <string name="settings_income">Monthly income</string>
+    <string name="settings_fixed_expenses">Expenses by category</string>
+    <string name="settings_mode_percent">Percentages</string>
+    <string name="settings_mode_fixed">Fixed values</string>
+    <string name="settings_auto_generate">Auto Generate</string>
+    <string name="settings_visibility">Profile visibility</string>
+    <string name="settings_visibility_sub">Choose who sees each piece of info</string>
+    <string name="settings_start">Start</string>
+    <string name="settings_language">Language</string>
+    <string name="lang_pt">Português</string>
+    <string name="lang_en">English</string>
+    <string name="field_currency">Currency</string>
+    <string name="field_income">Income</string>
+    <string name="vis_public">Public</string>
+    <string name="vis_shared">Friends</string>
+    <string name="vis_chegado">Close friends</string>
+    <string name="vis_private">Private</string>
+
+    <!-- budget -->
+    <string name="orcamento_monthly_income">Monthly Income</string>
+    <string name="orcamento_spent_month">Spent this month: %1$s %2$s</string>
+    <string name="orcamento_available">Available: %1$s %2$s</string>
+    <string name="orcamento_subs">Subscriptions: %1$s %2$s</string>
+    <string name="orcamento_by_category">Budget by category</string>
+    <string name="orcamento_expenses">Expenses</string>
+    <string name="orcamento_add_expense">Add expense</string>
+    <string name="budget_progress">%1$s / %2$s %3$s (%4$d%%)</string>
+    <string name="expense_add_title">Add Expense</string>
+
+    <!-- tips -->
+    <string name="dicas_generate">Generate Tips with AI</string>
+    <string name="dicas_generating">Generating tips...</string>
+    <string name="dicas_ignore">Dismiss</string>
+    <string name="dicas_error">Error generating tips: %1$s</string>
+    <string name="dicas_prompt">I am a user of a personal finance app.\nMonthly income: %1$s\nTotal spent this month: %2$s\nSpending by category: %3$s\n\nGive me 3 practical and concise tips to reduce spending or improve savings.\nReply in English, only the 3 tips, one per line, with no numbering or intro.</string>
+
+    <!-- subscriptions -->
+    <string name="subs_monthly_total">Monthly total: %1$s %2$s</string>
+    <string name="subs_add_title">Add Subscription</string>
+    <string name="subs_periodicity">Periodicity</string>
+
+    <!-- savings -->
+    <string name="poupancas_title">Savings</string>
+    <string name="poupancas_accumulated">Accumulated Balance</string>
+    <string name="deposit">Deposit</string>
+    <string name="saving_progress">%1$s / %2$s %3$s</string>
+    <string name="saving_deadline">Deadline: %1$s</string>
+    <string name="saving_reached">Goal reached!</string>
+    <string name="saving_expired">Deadline passed, goal not reached</string>
+    <string name="saving_need_monthly">Save %1$s %2$s/month</string>
+    <string name="saving_possible">You can make it in time</string>
+    <string name="saving_hard">Tough with your current income</string>
+    <string name="saving_new_title">New Saving</string>
+    <string name="saving_target">Goal</string>
+    <string name="saving_deadline_hint">Deadline (dd/MM/yyyy, optional)</string>
+    <string name="deposit_title">Deposit into %1$s</string>
+
+    <!-- debts -->
+    <string name="dividas_title">Debts</string>
+    <string name="debt_to_pay">To Pay</string>
+    <string name="debt_to_receive">To Receive</string>
+    <string name="pay">Pay</string>
+    <string name="debt_total">Total: %1$s %2$s</string>
+    <string name="debt_paid">Paid: %1$s %2$s</string>
+    <string name="debt_settled">Settled</string>
+    <string name="debt_remaining">Remaining: %1$s %2$s</string>
+    <string name="debt_new">New Debt</string>
+    <string name="debt_person">Person</string>
+    <string name="debt_date_hint">Date (dd/MM/yyyy)</string>
+    <string name="debt_payment_title">Payment - %1$s</string>
+    <string name="register_btn">Record</string>
+
+    <!-- friends -->
+    <string name="friends_add">Add friend</string>
+    <string name="friends_add_title">Add Friend</string>
+    <string name="friends_friend_email">Friend\'s email</string>
+    <string name="friends_not_found">User not found</string>
+    <string name="friends_cant_add_self">You can\'t add yourself</string>
+    <string name="friends_added">%1$s added!</string>
+    <string name="friends_requests">Friend Requests</string>
+    <string name="friends_accept">Accept</string>
+    <string name="friends_reject">Reject</string>
+    <string name="friends_no_requests">No requests</string>
+    <string name="friends_request_sent">Request sent to %1$s!</string>
+    <string name="friends_already_exists">There is already a request or friendship with this user</string>
+    <string name="friends_sent">Sent</string>
+    <string name="friend_type_amigo">Friend</string>
+    <string name="friend_type_chegado">Close friend</string>
+    <string name="profile_make_chegado">Change to Close friend</string>
+    <string name="profile_make_amigo">Change to Friend</string>
+
+    <!-- profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_add_friend_info">Add as a friend to see more information.</string>
+    <string name="no_expenses">No expenses</string>
+    <string name="no_savings">No savings</string>
+
+    <!-- categories -->
+    <string name="food_category">Food</string>
+    <string name="services_category">Utilities</string>
+    <string name="leisure_category">Leisure</string>
+    <string name="unexpected_category">Unexpected</string>
+    <string name="savings_category">Savings</string>
+    <string name="other_category">Other</string>
+    <string name="cat_desc_food">Groceries, meals at home</string>
+    <string name="cat_desc_services">Electricity, water, gas, public transport, internet, phone</string>
+    <string name="cat_desc_leisure">Cinema, gym, hobbies, eating out</string>
+    <string name="cat_desc_unexpected">Emergencies, repairs, unexpected expenses</string>
+    <string name="cat_desc_savings">Savings for goals and emergency fund</string>
+    <string name="new_category">New category</string>
+    <string name="category_optional">Category (optional)</string>
+    <string name="no_category">No category</string>
+
+    <!-- budget extra -->
+    <string name="extra_this_month">Extra this month</string>
+    <string name="extra_month_fmt">Extra this month: %1$s %2$s</string>
+    <string name="extra_only_month">Amount that only applies to this month</string>
+    <string name="choose_month">Choose month</string>
+    <string name="above">Above</string>
+    <string name="below">Below</string>
+    <string name="total_fmt">Total: %1$s %2$s</string>
+
+    <!-- debts extra -->
+    <string name="personal_debt">Personal</string>
+    <string name="no_history">No history</string>
+    <string name="saved_extra">Saved extra</string>
+    <string name="badly_saved">Missed savings</string>
+    <string name="critical_value">Critical amount</string>
+
+    <!-- savings extra -->
+    <string name="auto_deposit">Auto-Deposit</string>
+    <string name="allocation_fmt">Allocation: %1$s</string>
+    <string name="leftovers">Leftovers</string>
+    <string name="receive_leftovers">Receive Leftovers</string>
+    <string name="edit">Edit</string>
+    <string name="ok">OK</string>
+    <string name="saving_target_optional">Goal (optional)</string>
+
+    <!-- saving types -->
+    <string name="saving_type_pessoal">Personal</string>
+    <string name="saving_type_emergencia">Emergency</string>
+    <string name="saving_type_ferias">Vacation</string>
+    <string name="saving_type_outro">Other</string>
+
+    <!-- periodicity -->
+    <string name="period_mensal">Monthly</string>
+    <string name="period_anual">Yearly</string>
+    <string name="period_semanal">Weekly</string>
+
+    <!-- auth extra -->
+    <string name="confirm_password">Confirm Password</string>
+    <string name="err_passwords_mismatch">Passwords don\'t match</string>
+
+    <!-- months -->
+    <string-array name="months_short">
+        <item>Jan</item><item>Feb</item><item>Mar</item><item>Apr</item><item>May</item><item>Jun</item>
+        <item>Jul</item><item>Aug</item><item>Sep</item><item>Oct</item><item>Nov</item><item>Dec</item>
+    </string-array>
+    <string-array name="months_full">
+        <item>January</item><item>February</item><item>March</item><item>April</item><item>May</item><item>June</item>
+        <item>July</item><item>August</item><item>September</item><item>October</item><item>November</item><item>December</item>
+    </string-array>
+</resources>
