@@ -20,6 +20,11 @@ class FluxoViewModel(app: Application) : AndroidViewModel(app) {
 
     private val userId get() = userRepo.currentUserId ?: ""
 
+    // pedidos de amizade recebidos a espera de resposta
+    val pendingFriendRequests: StateFlow<Int> = userRepo.observeFriendships(userId)
+        .map { list -> list.count { it.status == FriendshipStatus.PENDING && it.toId == userId } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
+
     val user: StateFlow<User?> = userRepo.observeCurrentUser()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
@@ -146,5 +151,13 @@ class FluxoViewModel(app: Application) : AndroidViewModel(app) {
             val u = user.value ?: return@launch
             userRepo.updateUser(u.copy(fixedExpenses = fixedExpenses))
         }
+    }
+
+    // liga/desliga o modo dev na conta atual (10 toques no titulo)
+    fun toggleDev(): Boolean {
+        val u = user.value ?: return false
+        val novo = !u.isDev
+        viewModelScope.launch { userRepo.updateUser(u.copy(isDev = novo)) }
+        return novo
     }
 }

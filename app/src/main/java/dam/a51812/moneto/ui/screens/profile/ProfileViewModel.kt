@@ -1,5 +1,6 @@
 package dam.a51812.moneto.ui.screens.profile
 
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -28,6 +29,13 @@ class ProfileViewModel(private val targetUserId: String) : ViewModel() {
         .map { it != null }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
+    // faz upload da nova foto de perfil, so faz sentido no meu perfil
+    fun uploadPhoto(uri: Uri) {
+        viewModelScope.launch {
+            repo.uploadProfilePhoto(uri)
+        }
+    }
+
     // alterna entre amigo e chegado
     fun toggleType() {
         viewModelScope.launch {
@@ -37,11 +45,27 @@ class ProfileViewModel(private val targetUserId: String) : ViewModel() {
         }
     }
 
+    // remove a amizade
+    fun removeFriend(onDone: () -> Unit) {
+        viewModelScope.launch {
+            val f = friendship.value ?: return@launch
+            repo.removeFriendship(f.id)
+            onDone()
+        }
+    }
+
+    // muda o meu nome, so faz sentido no meu perfil
+    fun updateName(name: String) {
+        viewModelScope.launch { repo.updateName(name) }
+    }
+
     // dados financeiros do perfil, lidos do firestore
     val expenses = MutableStateFlow<List<Expense>>(emptyList())
     val subscriptions = MutableStateFlow<List<Subscription>>(emptyList())
     val savings = MutableStateFlow<List<Saving>>(emptyList())
     val debts = MutableStateFlow<List<Debt>>(emptyList())
+    // as minhas dividas, para mostrar o saldo com esta pessoa no perfil dela
+    val myDebts = MutableStateFlow<List<Debt>>(emptyList())
 
     init {
         viewModelScope.launch {
@@ -50,6 +74,7 @@ class ProfileViewModel(private val targetUserId: String) : ViewModel() {
                 subscriptions.value = db.collection("subscriptions").whereEqualTo("userId", targetUserId).get().await().toObjects(Subscription::class.java)
                 savings.value = db.collection("savings").whereEqualTo("userId", targetUserId).get().await().toObjects(Saving::class.java)
                 debts.value = db.collection("debts").whereEqualTo("userId", targetUserId).get().await().toObjects(Debt::class.java)
+                if (myId.isNotBlank()) myDebts.value = db.collection("debts").whereEqualTo("userId", myId).get().await().toObjects(Debt::class.java)
             } catch (_: Exception) {}
         }
     }

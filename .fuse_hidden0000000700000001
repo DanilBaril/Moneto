@@ -1,0 +1,15 @@
+[debug] [2026-06-16T12:10:33.606Z] ----------------------------------------------------------------------
+[debug] [2026-06-16T12:10:33.607Z] Command:       /usr/bin/node /sessions/gracious-great-hawking/.npm/_npx/ba4f1959e38407b5/node_modules/.bin/firebase deploy --only firestore:rules --project damtut-fadbb
+[debug] [2026-06-16T12:10:33.607Z] CLI Version:   15.20.0
+[debug] [2026-06-16T12:10:33.607Z] Platform:      linux
+[debug] [2026-06-16T12:10:33.607Z] Node Version:  v22.22.3
+[debug] [2026-06-16T12:10:33.608Z] Time:          Tue Jun 16 2026 12:10:33 GMT+0000 (Coordinated Universal Time)
+[debug] [2026-06-16T12:10:33.608Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-06-16T12:10:33.610Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[error] 
+[error] Error: Not in a Firebase app directory (could not locate firebase.json)
+[debug] [2026-06-16T12:10:34.164Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 403
+[debug] [2026-06-16T12:10:34.164Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json "Connection blocked by network allowlist"
+[warn] ⚠  Unable to fetch the CLI MOTD and remote config. This is not a fatal error, but may indicate an issue with your network connection. 
+[debug] [2026-06-16T12:10:34.165Z] Failed to fetch MOTD FirebaseError: Unable to parse JSON: SyntaxError: Unexpected token 'C', "Connection"... is not valid JSON

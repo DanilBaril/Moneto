@@ -3,6 +3,7 @@ package dam.a51812.moneto.ui.screens.auth
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import dam.a51812.moneto.R
 import dam.a51812.moneto.data.SavingRepository
 import dam.a51812.moneto.data.UserRepository
 import dam.a51812.moneto.data.local.MonetoDatabase
@@ -39,8 +40,9 @@ class AuthViewModel(app: Application) : AndroidViewModel(app) {
             _state.value = AuthState(loading = true)
             try {
                 repo.register(email, password, name)
-                // poupanca default para o user novo
-                savingRepo.saveSaving(Saving(userId = repo.currentUserId ?: "", name = "Longo Prazo", slider = 50))
+                // poupanca default para o user novo, nome no idioma atual (o que o user tinha ao criar conta)
+                val nomeDefault = getApplication<Application>().getString(R.string.saving_default_name)
+                savingRepo.saveSaving(Saving(userId = repo.currentUserId ?: "", name = nomeDefault, slider = 50))
                 onSuccess()
             } catch (e: Exception) {
                 _state.value = AuthState(error = e.message)

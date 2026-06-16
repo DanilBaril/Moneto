@@ -3,6 +3,7 @@ package dam.a51812.moneto.ui.screens.poupancas
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import dam.a51812.moneto.R
 import dam.a51812.moneto.data.SavingRepository
 import dam.a51812.moneto.data.UserRepository
 import dam.a51812.moneto.data.local.MonetoDatabase
@@ -30,7 +31,7 @@ class PoupancasViewModel(app: Application) : AndroidViewModel(app) {
     fun addSaving(name: String, target: Double, type: SavingType, deadline: Long?) {
         viewModelScope.launch {
             val order = savings.value.maxOfOrNull { it.order }?.plus(1) ?: 0
-            val slider = if (name == "Longo Prazo") 50 else -1
+            val slider = if (name == getApplication<Application>().getString(R.string.saving_default_name)) 50 else -1
             savingRepo.saveSaving(Saving(userId = userId, name = name, targetAmount = target, type = type, deadline = deadline, slider = slider, order = order))
         }
     }
@@ -38,7 +39,8 @@ class PoupancasViewModel(app: Application) : AndroidViewModel(app) {
     fun createDefaultSaving() {
         viewModelScope.launch {
             val order = savings.value.maxOfOrNull { it.order }?.plus(1) ?: 0
-            savingRepo.saveSaving(Saving(userId = userId, name = "Longo Prazo", type = SavingType.OUTRO, slider = 50, order = order))
+            val nomeDefault = getApplication<Application>().getString(R.string.saving_default_name)
+            savingRepo.saveSaving(Saving(userId = userId, name = nomeDefault, type = SavingType.OUTRO, slider = 50, order = order))
         }
     }
 

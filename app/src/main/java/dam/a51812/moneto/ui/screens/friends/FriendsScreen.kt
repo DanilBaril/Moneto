@@ -4,19 +4,44 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.HourglassEmpty
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dam.a51812.moneto.R
 import dam.a51812.moneto.model.FriendshipStatus
 import dam.a51812.moneto.model.FriendshipType
+
+// circulo com a foto do amigo, ou a inicial do nome se nao tiver foto
+@Composable
+fun Avatar(name: String?, photoUrl: String? = null) {
+    Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.size(40.dp)) {
+        if (!photoUrl.isNullOrBlank()) {
+            AsyncImage(model = photoUrl, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+        } else {
+            Box(contentAlignment = Alignment.Center) {
+                Text(name?.firstOrNull()?.uppercase() ?: "?",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer)
+            }
+        }
+    }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -76,12 +101,18 @@ fun FriendsScreen(
                     items(incoming) { f ->
                         val sender = users[f.fromId]
                         ListItem(
-                            headlineContent = { Text(sender?.name ?: "...") },
+                            leadingContent = { Avatar(sender?.name, sender?.photoUrl) },
+                            headlineContent = { Text(sender?.name ?: "...", fontWeight = FontWeight.SemiBold) },
                             supportingContent = { Text(sender?.email ?: "") },
                             trailingContent = {
                                 Row {
-                                    TextButton(onClick = { vm.accept(f) }) { Text(stringResource(R.string.friends_accept)) }
-                                    TextButton(onClick = { vm.reject(f) }) { Text(stringResource(R.string.friends_reject)) }
+                                    FilledTonalIconButton(onClick = { vm.accept(f) }) {
+                                        Icon(Icons.Default.Check, stringResource(R.string.friends_accept), tint = MaterialTheme.colorScheme.primary)
+                                    }
+                                    Spacer(Modifier.width(4.dp))
+                                    FilledTonalIconButton(onClick = { vm.reject(f) }) {
+                                        Icon(Icons.Default.Close, stringResource(R.string.friends_reject), tint = MaterialTheme.colorScheme.error)
+                                    }
                                 }
                             }
                         )
@@ -93,10 +124,13 @@ fun FriendsScreen(
                     // amigos aceites
                     items(friendships.filter { it.status == FriendshipStatus.FRIEND }) { f ->
                         val friend = users[f.otherId(uid)]
+                        val chegado = f.type == FriendshipType.CHEGADO
                         ListItem(
-                            headlineContent = { Text(friend?.name ?: "...") },
+                            leadingContent = { Avatar(friend?.name, friend?.photoUrl) },
+                            headlineContent = { Text(friend?.name ?: "...", fontWeight = FontWeight.SemiBold) },
                             supportingContent = {
-                                Text(stringResource(if (f.type == FriendshipType.CHEGADO) R.string.friend_type_chegado else R.string.friend_type_amigo))
+                                Text(stringResource(if (chegado) R.string.friend_type_chegado else R.string.friend_type_amigo),
+                                    color = if (chegado) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant)
                             },
                             modifier = Modifier.clickable { onNavigateToProfile(f.otherId(uid)) }
                         )
@@ -105,8 +139,10 @@ fun FriendsScreen(
                     // pedidos enviados a aguardar resposta
                     items(friendships.filter { it.status == FriendshipStatus.PENDING && it.fromId == uid }) { f ->
                         ListItem(
+                            leadingContent = { Avatar(users[f.toId]?.name, users[f.toId]?.photoUrl) },
                             headlineContent = { Text(users[f.toId]?.name ?: "...") },
-                            supportingContent = { Text(stringResource(R.string.friends_sent)) }
+                            supportingContent = { Text(stringResource(R.string.friends_sent)) },
+                            trailingContent = { Icon(Icons.Default.HourglassEmpty, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) }
                         )
                         HorizontalDivider()
                     }

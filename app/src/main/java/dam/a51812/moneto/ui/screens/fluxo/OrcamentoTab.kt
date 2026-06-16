@@ -8,25 +8,39 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowForward
+import androidx.compose.material.icons.filled.Autorenew
+import androidx.compose.material.icons.filled.ChevronLeft
+import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.Payments
+import androidx.compose.material.icons.filled.Savings
+import androidx.compose.material.icons.filled.ShoppingCart
+import androidx.compose.material.icons.filled.Stars
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dam.a51812.moneto.R
 import dam.a51812.moneto.model.Expense
 import dam.a51812.moneto.model.ExpenseCategory
+import dam.a51812.moneto.ui.IconBubble
+import dam.a51812.moneto.ui.categoryIcon
 import dam.a51812.moneto.ui.categoryLabel
 import java.util.Calendar
 
@@ -88,23 +102,24 @@ fun OrcamentoTab(vm: FluxoViewModel = viewModel()) {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                IconButton(onClick = {
+                FilledTonalIconButton(onClick = {
                     selectedMonth = getPreviousMonth(selectedMonth)
                 }) {
-                    Icon(Icons.Default.ArrowBack, stringResource(R.string.back))
+                    Icon(Icons.Default.ChevronLeft, stringResource(R.string.back))
                 }
                 // clicar no mes abre o picker
                 Text(
                     formatMonthYear(selectedMonth, stringArrayResource(R.array.months_full)),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
                     modifier = Modifier.clickable { showMonthPicker = true }
                 )
                 // seta so aparece se nao estivermos no mes atual
                 if (selectedMonth < currentMonth) {
-                    IconButton(onClick = {
+                    FilledTonalIconButton(onClick = {
                         selectedMonth = getNextMonth(selectedMonth)
                     }) {
-                        Icon(Icons.Default.ArrowForward, stringResource(R.string.next))
+                        Icon(Icons.Default.ChevronRight, stringResource(R.string.next))
                     }
                 } else {
                     Spacer(Modifier.size(48.dp))
@@ -115,38 +130,55 @@ fun OrcamentoTab(vm: FluxoViewModel = viewModel()) {
         // resumo rendimento
         item {
             user?.let { u ->
-                Card(modifier = Modifier.fillMaxWidth().clickable { showExtraDialog = true }) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(stringResource(R.string.orcamento_monthly_income), style = MaterialTheme.typography.labelMedium)
-                        Text("${u.monthlyIncome} ${u.currency}", style = MaterialTheme.typography.headlineSmall)
-                        Spacer(Modifier.height(8.dp))
-                        val totalGasto = mesExpenses.sumOf { it.amount }
-                        // poupar enche no inicio do mes e desconta logo do disponivel
-                        val pouparMax = u.budgetOf("POUPAR")
-                        // so o mes atual usa o poupar como rede de seguranca
-                        val pouparUsado = if (selectedMonth == currentMonth) u.monthlyPouparUsed else 0.0
-                        // subscricoes tambem reduzem o disponivel
-                        val disponivel = u.monthlyIncome + extra - totalGasto - totalSubs - pouparMax + pouparUsado
-                        Text(stringResource(R.string.orcamento_spent_month, String.format("%.2f", totalGasto), u.currency))
+                val totalGasto = mesExpenses.sumOf { it.amount }
+                // poupar enche no inicio do mes e desconta logo do disponivel
+                val pouparMax = u.budgetOf("POUPAR")
+                // so o mes atual usa o poupar como rede de seguranca
+                val pouparUsado = if (selectedMonth == currentMonth) u.monthlyPouparUsed else 0.0
+                // subscricoes tambem reduzem o disponivel
+                val disponivel = u.monthlyIncome + extra - totalGasto - totalSubs - pouparMax + pouparUsado
+
+                // card principal com o resumo do mes
+                Card(
+                    modifier = Modifier.fillMaxWidth().clickable { showExtraDialog = true },
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                ) {
+                    Column(modifier = Modifier.padding(20.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(stringResource(R.string.orcamento_available_label),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer)
+                                Text("${String.format("%.2f", disponivel)} ${u.currency}",
+                                    style = MaterialTheme.typography.headlineMedium,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = if (disponivel >= 0) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.error)
+                            }
+                            IconBubble(Icons.Default.Payments, color = MaterialTheme.colorScheme.primary, iconColor = MaterialTheme.colorScheme.onPrimary)
+                        }
+                        Spacer(Modifier.height(12.dp))
+                        HorizontalDivider(color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.15f))
+                        Spacer(Modifier.height(12.dp))
+
+                        ResumoRow(Icons.Default.Payments, "${stringResource(R.string.orcamento_monthly_income)}: ${u.monthlyIncome} ${u.currency}")
+                        ResumoRow(Icons.Default.ShoppingCart, stringResource(R.string.orcamento_spent_month, String.format("%.2f", totalGasto), u.currency))
                         if (totalSubs > 0) {
-                            Text(stringResource(R.string.orcamento_subs, String.format("%.2f", totalSubs), u.currency))
+                            ResumoRow(Icons.Default.Autorenew, stringResource(R.string.orcamento_subs, String.format("%.2f", totalSubs), u.currency))
                         }
                         if (pouparMax > 0) {
-                            Text("${stringResource(R.string.savings_category)}: ${String.format("%.2f", pouparMax - pouparUsado)} / ${String.format("%.2f", pouparMax)} ${u.currency}",
-                                color = if (pouparUsado > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
+                            ResumoRow(Icons.Default.Savings,
+                                "${stringResource(R.string.savings_category)}: ${String.format("%.2f", pouparMax - pouparUsado)} / ${String.format("%.2f", pouparMax)} ${u.currency}",
+                                color = if (pouparUsado > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onPrimaryContainer)
                         }
-                        Text(stringResource(R.string.orcamento_available, String.format("%.2f", disponivel), u.currency),
-                            color = if (disponivel >= 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
                         if (extra > 0) {
-                            Text(stringResource(R.string.extra_month_fmt, String.format("%.2f", extra), u.currency), style = MaterialTheme.typography.labelMedium)
+                            ResumoRow(Icons.Default.Stars, stringResource(R.string.extra_month_fmt, String.format("%.2f", extra), u.currency))
                         }
-
                         if (balanceForMonth != 0.0) {
-                            Spacer(Modifier.height(8.dp))
                             val abaixoOuAcima = if (balanceForMonth > 0) stringResource(R.string.above) else stringResource(R.string.below)
-                            Text("$abaixoOuAcima: ${if (balanceForMonth > 0) "+" else ""}${String.format("%.2f", balanceForMonth)} ${u.currency}",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = if (balanceForMonth > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
+                            ResumoRow(Icons.Default.Stars,
+                                "$abaixoOuAcima: ${if (balanceForMonth > 0) "+" else ""}${String.format("%.2f", balanceForMonth)} ${u.currency}",
+                                color = if (balanceForMonth > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onPrimaryContainer)
                         }
                     }
                 }
@@ -155,7 +187,7 @@ fun OrcamentoTab(vm: FluxoViewModel = viewModel()) {
 
         // comparacao por categoria vs orcamento definido nas settings
         if (orderedCats.isNotEmpty()) {
-            item { Text(stringResource(R.string.orcamento_by_category), style = MaterialTheme.typography.titleMedium) }
+            item { Text(stringResource(R.string.orcamento_by_category), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
             itemsIndexed(orderedCats, key = { _, c -> c }) { index, cat ->
                 // gastos da categoria incluem as subscricoes dessa categoria
                 val gasto = mesExpenses.filter { it.category.name == cat }.sumOf { it.amount } +
@@ -193,8 +225,8 @@ fun OrcamentoTab(vm: FluxoViewModel = viewModel()) {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(stringResource(R.string.orcamento_expenses), style = MaterialTheme.typography.titleMedium)
-                IconButton(onClick = { showAddExpense = true }) {
+                Text(stringResource(R.string.orcamento_expenses), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                FilledTonalIconButton(onClick = { showAddExpense = true }) {
                     Icon(Icons.Default.Add, stringResource(R.string.orcamento_add_expense))
                 }
             }
@@ -364,26 +396,42 @@ fun MonthPickerDialog(initial: String, max: String, onDismiss: () -> Unit, onSel
     )
 }
 
+// linha do resumo com icon pequeno
+@Composable
+fun ResumoRow(icon: ImageVector, text: String, color: Color = MaterialTheme.colorScheme.onPrimaryContainer) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 2.dp)) {
+        Icon(icon, null, tint = color.copy(alpha = 0.7f), modifier = Modifier.size(16.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(text, style = MaterialTheme.typography.bodyMedium, color = color)
+    }
+}
+
 @Composable
 fun CategoryBudgetItem(category: String, spent: Double, budget: Double, currency: String, onClick: () -> Unit = {}, modifier: Modifier = Modifier) {
     val ratio = if (budget > 0) (spent / budget).coerceIn(0.0, 1.0) else 0.0
     val pct = if (budget > 0) (spent / budget * 100).toInt() else 0
     val acima = spent > budget
-    Card(modifier = modifier.fillMaxWidth().clickable { onClick() }) {
-        Column(modifier = Modifier.padding(12.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(categoryLabel(category), style = MaterialTheme.typography.labelMedium)
+    Card(
+        modifier = modifier.fillMaxWidth().clickable { onClick() },
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+    ) {
+        Column(modifier = Modifier.padding(14.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconBubble(categoryIcon(category),
+                    color = if (acima) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.primaryContainer,
+                    iconColor = if (acima) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onPrimaryContainer)
+                Spacer(Modifier.width(12.dp))
+                Text(categoryLabel(category), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                 Text(stringResource(R.string.budget_progress, String.format("%.0f", spent), String.format("%.0f", budget), currency, pct),
-                    color = if (acima) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
+                    style = MaterialTheme.typography.labelMedium,
+                    color = if (acima) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.height(10.dp))
             LinearProgressIndicator(
                 progress = { ratio.toFloat() },
-                modifier = Modifier.fillMaxWidth(),
-                color = if (acima) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+                modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)),
+                color = if (acima) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+                trackColor = MaterialTheme.colorScheme.surfaceVariant
             )
         }
     }
@@ -441,19 +489,23 @@ fun isCurrentMonth(timestamp: Long): Boolean {
 
 @Composable
 fun ExpenseItem(expense: Expense, currency: String, onDelete: () -> Unit) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    Card(modifier = Modifier.fillMaxWidth(), elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)) {
         Row(
             modifier = Modifier.padding(12.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
+            IconBubble(categoryIcon(expense.category.name))
+            Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text(categoryLabel(expense.category.name), style = MaterialTheme.typography.labelMedium)
-                if (expense.note.isNotEmpty()) Text(expense.note, style = MaterialTheme.typography.bodySmall)
+                Text(categoryLabel(expense.category.name), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                if (expense.note.isNotEmpty()) Text(expense.note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Text("${String.format("%.2f", expense.amount)} $currency")
+            Text("-${String.format("%.2f", expense.amount)} $currency",
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.error)
             IconButton(onClick = onDelete) {
-                Icon(Icons.Default.Delete, stringResource(R.string.delete))
+                Icon(Icons.Default.Delete, stringResource(R.string.delete), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

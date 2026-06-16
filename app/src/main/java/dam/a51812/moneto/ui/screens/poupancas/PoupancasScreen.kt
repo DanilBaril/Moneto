@@ -6,17 +6,21 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material3.*
 import androidx.compose.material3.Slider
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -24,6 +28,8 @@ import dam.a51812.moneto.R
 import dam.a51812.moneto.model.Saving
 import dam.a51812.moneto.model.SavingType
 import dam.a51812.moneto.model.parsedDeposits
+import dam.a51812.moneto.ui.IconBubble
+import dam.a51812.moneto.ui.savingTypeIcon
 import dam.a51812.moneto.ui.savingTypeLabel
 import java.text.SimpleDateFormat
 import java.util.*
@@ -42,7 +48,7 @@ fun PoupancasScreen(modifier: Modifier = Modifier, vm: PoupancasViewModel = view
 
     Scaffold(
         modifier = modifier,
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.poupancas_title)) }) },
+        topBar = { TopAppBar(title = { Text(stringResource(R.string.poupancas_title), fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.primary) }) },
         floatingActionButton = {
             FloatingActionButton(onClick = { showAdd = true }) {
                 Icon(Icons.Default.Add, stringResource(R.string.add))
@@ -54,20 +60,32 @@ fun PoupancasScreen(modifier: Modifier = Modifier, vm: PoupancasViewModel = view
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             item {
-                Row(
+                // card com o saldo acumulado por distribuir
+                Card(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                 ) {
-                    Column {
-                        Text(stringResource(R.string.poupancas_accumulated), style = MaterialTheme.typography.labelSmall)
-                        Text("${String.format("%.2f", savingBalance)} ${user?.currency ?: "€"}", style = MaterialTheme.typography.headlineSmall)
-                    }
-                    Button(onClick = { vm.autoDeposit(sortedSavings, savingBalance) }) {
-                        Text(stringResource(R.string.auto_deposit))
+                    Row(
+                        modifier = Modifier.padding(20.dp).fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column {
+                            Text(stringResource(R.string.poupancas_accumulated),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer)
+                            Text("${String.format("%.2f", savingBalance)} ${user?.currency ?: "€"}",
+                                style = MaterialTheme.typography.headlineMedium,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer)
+                        }
+                        Button(onClick = { vm.autoDeposit(sortedSavings, savingBalance) }) {
+                            Text(stringResource(R.string.auto_deposit))
+                        }
                     }
                 }
-                Spacer(Modifier.height(16.dp))
+                Spacer(Modifier.height(8.dp))
             }
 
             itemsIndexed(sortedSavings, key = { _, s -> s.id }) { index, saving ->
@@ -142,29 +160,36 @@ fun SavingCard(
     var sliderValue by remember { mutableStateOf(saving.slider.toFloat()) }
     var editingSlider by remember { mutableStateOf(false) }
 
-    Card(modifier = modifier.fillMaxWidth()) {
+    Card(modifier = modifier.fillMaxWidth(), elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                IconBubble(savingTypeIcon(saving.type))
+                Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(saving.name, style = MaterialTheme.typography.titleMedium)
-                    Text(savingTypeLabel(saving.type), style = MaterialTheme.typography.labelSmall)
+                    Text(saving.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(savingTypeLabel(saving.type), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Row {
                     TextButton(onClick = onDeposit) { Text(stringResource(R.string.deposit)) }
-                    IconButton(onClick = onDelete) { Icon(Icons.Default.Delete, stringResource(R.string.delete)) }
+                    IconButton(onClick = onDelete) { Icon(Icons.Default.Delete, stringResource(R.string.delete), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
             }
             Spacer(Modifier.height(8.dp))
             LinearProgressIndicator(
                 progress = { progress.toFloat() },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)),
+                trackColor = MaterialTheme.colorScheme.surfaceVariant
             )
             Spacer(Modifier.height(4.dp))
-            Text(stringResource(R.string.saving_progress, String.format("%.2f", saved), String.format("%.2f", saving.targetAmount), currency))
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text(stringResource(R.string.saving_progress, String.format("%.2f", saved), String.format("%.2f", saving.targetAmount), currency),
+                    style = MaterialTheme.typography.bodyMedium)
+                Text("${(progress * 100).toInt()}%", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+            }
 
             Spacer(Modifier.height(12.dp))
             if (editingSlider) {
@@ -204,7 +229,11 @@ fun SavingCard(
 
             saving.deadline?.let { deadline ->
                 Spacer(Modifier.height(8.dp))
-                Text(stringResource(R.string.saving_deadline, formatDate(deadline)), style = MaterialTheme.typography.bodySmall)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.Schedule, null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.width(4.dp))
+                    Text(stringResource(R.string.saving_deadline, formatDate(deadline)), style = MaterialTheme.typography.bodySmall)
+                }
                 when {
                     saved >= saving.targetAmount ->
                         Text(stringResource(R.string.saving_reached), style = MaterialTheme.typography.bodySmall,

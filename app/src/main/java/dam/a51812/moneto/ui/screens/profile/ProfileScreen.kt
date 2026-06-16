@@ -9,6 +9,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dam.a51812.moneto.R
@@ -17,6 +18,7 @@ import dam.a51812.moneto.model.FriendshipType
 import dam.a51812.moneto.model.Visibility
 import dam.a51812.moneto.model.parsedDeposits
 import dam.a51812.moneto.model.parsedPayments
+import dam.a51812.moneto.ui.Avatar
 import dam.a51812.moneto.ui.categoryLabel
 
 // Perfil de um amigo - mostra info conforme a visibilidade que o dono escolheu
@@ -34,6 +36,7 @@ fun ProfileScreen(
     val subs by vm.subscriptions.collectAsState()
     val savings by vm.savings.collectAsState()
     val debts by vm.debts.collectAsState()
+    val myDebts by vm.myDebts.collectAsState()
 
     Scaffold(
         topBar = {
@@ -66,12 +69,40 @@ fun ProfileScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 item {
-                    Card(modifier = Modifier.fillMaxWidth()) {
-                        Column(modifier = Modifier.padding(16.dp)) {
+                    // card de cabecalho com avatar
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+                    ) {
+                        Column(modifier = Modifier.padding(20.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Avatar(user.name, user.photoUrl)
+                            Spacer(Modifier.height(12.dp))
                             rows.forEach { (label, value) ->
-                                Text(label, style = MaterialTheme.typography.labelMedium)
-                                Text(value, style = MaterialTheme.typography.bodyLarge)
+                                Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f))
+                                Text(value, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onPrimaryContainer)
                                 Spacer(Modifier.height(8.dp))
+                            }
+                        }
+                    }
+                }
+
+                // saldo de dividas com esta pessoa (correspondencia pelo nome)
+                val meus = myDebts.filter { it.personName == user.name }
+                if (meus.isNotEmpty()) {
+                    item {
+                        ProfileSection(stringResource(R.string.debt_balance_with, user.name)) {
+                            fun rem(d: dam.a51812.moneto.model.Debt) = (d.totalAmount - d.parsedPayments().sumOf { it.amount }).coerceAtLeast(0.0)
+                            val toReceive = meus.filter { it.type == DebtType.A_RECEBER }.sumOf { rem(it) }
+                            val toPay = meus.filter { it.type == DebtType.A_PAGAR }.sumOf { rem(it) }
+                            val net = toReceive - toPay
+                            Text(stringResource(R.string.debt_owes_you, String.format("%.2f", toReceive), currency), style = MaterialTheme.typography.bodyMedium)
+                            Text(stringResource(R.string.debt_you_owe, String.format("%.2f", toPay), currency), style = MaterialTheme.typography.bodyMedium)
+                            if (net == 0.0) {
+                                Text(stringResource(R.string.debt_all_settled), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                            } else {
+                                val label = if (net > 0) stringResource(R.string.debt_net_receive) else stringResource(R.string.debt_net_pay)
+                                Text("$label: ${String.format("%.2f", kotlin.math.abs(net))} $currency", fontWeight = FontWeight.Bold,
+                                    color = if (net > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
                             }
                         }
                     }
@@ -135,11 +166,20 @@ fun ProfileScreen(
                     }
                 }
 
-                // botao para alternar o tipo de amizade
+                // botao para alternar o tipo de amizade e remover amigo
                 friendship?.let { f ->
                     item {
                         Button(onClick = { vm.toggleType() }, modifier = Modifier.fillMaxWidth()) {
                             Text(stringResource(if (f.type == FriendshipType.AMIGO) R.string.profile_make_chegado else R.string.profile_make_amigo))
+                        }
+                    }
+                    item {
+                        OutlinedButton(
+                            onClick = { vm.removeFriend(onBack) },
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(stringResource(R.string.profile_remove_friend))
                         }
                     }
                 }
@@ -166,9 +206,9 @@ fun ProfileScreen(
 // card generico de uma seccao do perfil
 @Composable
 fun ProfileSection(title: String, content: @Composable ColumnScope.() -> Unit) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    Card(modifier = Modifier.fillMaxWidth(), elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
             content()
         }
     }

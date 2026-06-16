@@ -62,6 +62,10 @@
     <string name="settings_visibility">Visibilidade do perfil</string>
     <string name="settings_visibility_sub">Escolhe quem vê cada informação</string>
     <string name="settings_start">Começar</string>
+    <string name="settings_premium">Premium</string>
+    <string name="settings_premium_sub">Desbloqueia as dicas com IA</string>
+    <string name="settings_delete_account">Apagar conta</string>
+    <string name="settings_delete_account_confirm">Isto apaga a tua conta e todos os teus dados (despesas, subscrições, poupanças, dívidas e amizades) para sempre. Não há volta atrás.</string>
     <string name="settings_language">Idioma</string>
     <string name="lang_pt">Português</string>
     <string name="lang_en">English</string>
@@ -88,7 +92,11 @@
     <string name="dicas_generating">A gerar dicas...</string>
     <string name="dicas_ignore">Ignorar</string>
     <string name="dicas_error">Erro ao gerar dicas: %1$s</string>
-    <string name="dicas_prompt">Sou um utilizador de uma app de gestão de finanças pessoais.\nRendimento mensal: %1$s\nTotal gasto este mês: %2$s\nGastos por categoria: %3$s\n\nDá-me 3 dicas práticas e concisas para reduzir gastos ou melhorar as poupanças.\nResponde em português, apenas com as 3 dicas, uma por linha, sem numeração nem introdução.</string>
+    <string name="dicas_premium_locked">As dicas com IA são uma funcionalidade premium. Ativa o Premium nas Definições.</string>
+    <string name="dicas_prompt">És um assistente financeiro dentro da Moneto, uma app de gestão de finanças pessoais. A app organiza o dinheiro por categorias de orçamento (Alimentação, Serviços, Lazer, Imprevistos, Poupar), regista subscrições, objetivos de poupança e dívidas a pagar e a receber.\n\nDados do utilizador (moeda %1$s):\n%2$s\n\nCom base nestes dados concretos, dá 3 dicas curtas, específicas e acionáveis. Refere categorias, valores e objetivos reais do utilizador e evita conselhos genéricos. Responde em português, apenas as 3 dicas, uma por linha, sem numeração nem introdução.</string>
+    <string name="dicas_data">Rendimento mensal: %1$s\nDisponível este mês: %2$s\nOrçamento vs gasto por categoria:\n%3$s\nSubscrições (total mensal): %4$s\nPoupanças: %5$s\nDívidas a pagar: %6$s\nDívidas a receber: %7$s</string>
+    <string name="dicas_limit">Gerações: %1$d / %2$d este mês</string>
+    <string name="dicas_limit_reached">Atingiste o limite de gerações deste mês</string>
 
     <!-- subscricoes -->
     <string name="subs_monthly_total">Total mensal: %1$s %2$s</string>
@@ -109,6 +117,7 @@
     <string name="saving_new_title">Nova Poupança</string>
     <string name="saving_target">Objetivo</string>
     <string name="saving_deadline_hint">Prazo (dd/MM/yyyy, opcional)</string>
+    <string name="saving_default_name">Longo Prazo</string>
     <string name="deposit_title">Depositar em %1$s</string>
 
     <!-- dividas -->
@@ -125,6 +134,14 @@
     <string name="debt_date_hint">Data (dd/MM/yyyy)</string>
     <string name="debt_payment_title">Pagamento - %1$s</string>
     <string name="register_btn">Registar</string>
+    <string name="debt_by_person">Por pessoa</string>
+    <string name="debt_pick_friend">Escolher amigo</string>
+    <string name="debt_owes_you">Deve-te: %1$s %2$s</string>
+    <string name="debt_you_owe">Deves: %1$s %2$s</string>
+    <string name="debt_all_settled">Contas certas</string>
+    <string name="debt_net_receive">A receber no total</string>
+    <string name="debt_net_pay">A pagar no total</string>
+    <string name="debt_balance_with">Saldo de dívidas com %1$s</string>
 
     <!-- friends -->
     <string name="friends_add">Adicionar amigo</string>
@@ -144,10 +161,16 @@
     <string name="friend_type_chegado">Chegado</string>
     <string name="profile_make_chegado">Mudar para Chegado</string>
     <string name="profile_make_amigo">Mudar para Amigo</string>
+    <string name="profile_remove_friend">Remover amigo</string>
+    <string name="profile_edit_name">Editar nome</string>
 
     <!-- profile -->
     <string name="profile_title">Perfil</string>
+    <string name="profile_edit_photo">Mudar foto</string>
     <string name="profile_add_friend_info">Adiciona como amigo para ver mais informações.</string>
+    <string name="tab_perfil">Perfil</string>
+    <string name="profile_view_as">Ver o perfil como:</string>
+    <string name="profile_nothing_visible">Nada visível a este nível</string>
     <string name="no_expenses">Sem despesas</string>
     <string name="no_savings">Sem poupanças</string>
 
@@ -216,4 +239,12 @@
         <item>Janeiro</item><item>Fevereiro</item><item>Março</item><item>Abril</item><item>Maio</item><item>Junho</item>
         <item>Julho</item><item>Agosto</item><item>Setembro</item><item>Outubro</item><item>Novembro</item><item>Dezembro</item>
     </string-array>
+
+    <!-- labels do ui novo -->
+    <string name="orcamento_available_label">Disponível este mês</string>
+
+    <!-- modo dev -->
+    <string name="dev_enabled">Modo DEV ativado</string>
+    <string name="dev_disabled">Modo DEV desativado</string>
+    <string name="dev_advance_month">DEV: Avançar 1 mês</string>
 </resources>

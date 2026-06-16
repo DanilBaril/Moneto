@@ -9,6 +9,7 @@ sealed class Screen(val route: String) {
     object Profile : Screen("profile/{userId}") {
         fun route(userId: String) = "profile/$userId"
     }
+    object MyProfile : Screen("myprofile")
     object Friends : Screen("friends")
     object Settings : Screen("settings/{onboarding}") {
         fun route(onboarding: Boolean) = "settings/$onboarding"

@@ -34,7 +34,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun save(name: String, currency: String, income: Double, fixed: Map<String, Double>, isPercent: Boolean, customCategories: List<String>, visibility: Map<String, String>, onDone: () -> Unit) {
+    fun save(name: String, currency: String, income: Double, fixed: Map<String, Double>, isPercent: Boolean, customCategories: List<String>, visibility: Map<String, String>, isPremium: Boolean, onDone: () -> Unit) {
         viewModelScope.launch {
             // se ainda nao carregou usa um user novo com o id atual
             val u = user.value ?: User(id = repo.currentUserId ?: "")
@@ -46,8 +46,19 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
                 inc = currencyRepo.convert(income, oldCurrency, currency)
                 if (!isPercent) fx = fixed.mapValues { currencyRepo.convert(it.value, oldCurrency, currency) }
             }
-            repo.updateUser(u.copy(name = name, currency = currency, monthlyIncome = inc, fixedExpenses = fx, budgetIsPercent = isPercent, customCategories = customCategories, visibility = visibility))
+            repo.updateUser(u.copy(name = name, currency = currency, monthlyIncome = inc, fixedExpenses = fx, budgetIsPercent = isPercent, customCategories = customCategories, visibility = visibility, isPremium = isPremium))
             onDone()
+        }
+    }
+
+    fun deleteAccount(onDone: () -> Unit, onError: (String) -> Unit) {
+        viewModelScope.launch {
+            try {
+                repo.deleteAccount()
+                onDone()
+            } catch (e: Exception) {
+                onError(e.message ?: "")
+            }
         }
     }
 }

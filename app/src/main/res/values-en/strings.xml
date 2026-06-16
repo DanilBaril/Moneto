@@ -62,6 +62,10 @@
     <string name="settings_visibility">Profile visibility</string>
     <string name="settings_visibility_sub">Choose who sees each piece of info</string>
     <string name="settings_start">Start</string>
+    <string name="settings_premium">Premium</string>
+    <string name="settings_premium_sub">Unlocks AI tips</string>
+    <string name="settings_delete_account">Delete account</string>
+    <string name="settings_delete_account_confirm">This deletes your account and all your data (expenses, subscriptions, savings, debts and friendships) forever. There\'s no going back.</string>
     <string name="settings_language">Language</string>
     <string name="lang_pt">Português</string>
     <string name="lang_en">English</string>
@@ -88,7 +92,11 @@
     <string name="dicas_generating">Generating tips...</string>
     <string name="dicas_ignore">Dismiss</string>
     <string name="dicas_error">Error generating tips: %1$s</string>
-    <string name="dicas_prompt">I am a user of a personal finance app.\nMonthly income: %1$s\nTotal spent this month: %2$s\nSpending by category: %3$s\n\nGive me 3 practical and concise tips to reduce spending or improve savings.\nReply in English, only the 3 tips, one per line, with no numbering or intro.</string>
+    <string name="dicas_premium_locked">AI tips are a premium feature. Enable Premium in Settings.</string>
+    <string name="dicas_prompt">You are a financial assistant inside Moneto, a personal finance app. The app organizes money into budget categories (Food, Utilities, Leisure, Unexpected, Savings) and tracks subscriptions, savings goals and debts to pay and to receive.\n\nUser data (currency %1$s):\n%2$s\n\nBased on this concrete data, give 3 short, specific and actionable tips. Refer to the user\'s real categories, amounts and goals and avoid generic advice. Reply in English, only the 3 tips, one per line, with no numbering or intro.</string>
+    <string name="dicas_data">Monthly income: %1$s\nAvailable this month: %2$s\nBudget vs spent by category:\n%3$s\nSubscriptions (monthly total): %4$s\nSavings: %5$s\nDebts to pay: %6$s\nDebts to receive: %7$s</string>
+    <string name="dicas_limit">Generations: %1$d / %2$d this month</string>
+    <string name="dicas_limit_reached">You\'ve reached this month\'s generation limit</string>
 
     <!-- subscriptions -->
     <string name="subs_monthly_total">Monthly total: %1$s %2$s</string>
@@ -109,6 +117,7 @@
     <string name="saving_new_title">New Saving</string>
     <string name="saving_target">Goal</string>
     <string name="saving_deadline_hint">Deadline (dd/MM/yyyy, optional)</string>
+    <string name="saving_default_name">Long Term</string>
     <string name="deposit_title">Deposit into %1$s</string>
 
     <!-- debts -->
@@ -125,6 +134,14 @@
     <string name="debt_date_hint">Date (dd/MM/yyyy)</string>
     <string name="debt_payment_title">Payment - %1$s</string>
     <string name="register_btn">Record</string>
+    <string name="debt_by_person">By person</string>
+    <string name="debt_pick_friend">Pick a friend</string>
+    <string name="debt_owes_you">Owes you: %1$s %2$s</string>
+    <string name="debt_you_owe">You owe: %1$s %2$s</string>
+    <string name="debt_all_settled">All settled</string>
+    <string name="debt_net_receive">Net to receive</string>
+    <string name="debt_net_pay">Net to pay</string>
+    <string name="debt_balance_with">Debt balance with %1$s</string>
 
     <!-- friends -->
     <string name="friends_add">Add friend</string>
@@ -144,10 +161,16 @@
     <string name="friend_type_chegado">Close friend</string>
     <string name="profile_make_chegado">Change to Close friend</string>
     <string name="profile_make_amigo">Change to Friend</string>
+    <string name="profile_remove_friend">Remove friend</string>
+    <string name="profile_edit_name">Edit name</string>
 
     <!-- profile -->
     <string name="profile_title">Profile</string>
+    <string name="profile_edit_photo">Change photo</string>
     <string name="profile_add_friend_info">Add as a friend to see more information.</string>
+    <string name="tab_perfil">Profile</string>
+    <string name="profile_view_as">View profile as:</string>
+    <string name="profile_nothing_visible">Nothing visible at this level</string>
     <string name="no_expenses">No expenses</string>
     <string name="no_savings">No savings</string>
 
@@ -216,4 +239,12 @@
         <item>January</item><item>February</item><item>March</item><item>April</item><item>May</item><item>June</item>
         <item>July</item><item>August</item><item>September</item><item>October</item><item>November</item><item>December</item>
     </string-array>
+
+    <!-- labels do ui novo -->
+    <string name="orcamento_available_label">Available this month</string>
+
+    <!-- dev mode -->
+    <string name="dev_enabled">DEV mode enabled</string>
+    <string name="dev_disabled">DEV mode disabled</string>
+    <string name="dev_advance_month">DEV: Advance 1 month</string>
 </resources>

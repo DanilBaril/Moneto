@@ -8,18 +8,28 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Group
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.PieChart
+import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import dam.a51812.moneto.BuildConfig
 import dam.a51812.moneto.R
 import dam.a51812.moneto.data.LocaleManager
 import dam.a51812.moneto.model.CURRENCIES
@@ -53,6 +63,16 @@ private val FIELD_LABELS = mapOf(
     "savings" to R.string.poupancas_title, "debts" to R.string.dividas_title
 )
 
+// titulo de seccao com icon
+@Composable
+private fun SectionTitle(icon: ImageVector, text: String) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Icon(icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+    }
+}
+
 private fun visLabelRes(v: Visibility) = when (v) {
     Visibility.PUBLIC -> R.string.vis_public
     Visibility.SHARED -> R.string.vis_shared
@@ -60,10 +80,48 @@ private fun visLabelRes(v: Visibility) = when (v) {
     Visibility.PRIVATE -> R.string.vis_private
 }
 
+private fun visIcon(v: Visibility) = when (v) {
+    Visibility.PUBLIC -> Icons.Default.Public
+    Visibility.SHARED -> Icons.Default.Group
+    Visibility.CHEGADO -> Icons.Default.Favorite
+    Visibility.PRIVATE -> Icons.Default.Lock
+}
+
+// linha compacta: label do campo + chip com dropdown para escolher visibilidade
+@Composable
+private fun VisibilityRow(label: String, value: Visibility, onSelect: (Visibility) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+        Box {
+            AssistChip(
+                onClick = { open = true },
+                label = { Text(stringResource(visLabelRes(value))) },
+                leadingIcon = { Icon(visIcon(value), null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary) },
+                trailingIcon = { Icon(Icons.Default.ArrowDropDown, null) }
+            )
+            DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+                Visibility.entries.forEach { level ->
+                    DropdownMenuItem(
+                        text = { Text(stringResource(visLabelRes(level))) },
+                        leadingIcon = { Icon(visIcon(level), null, modifier = Modifier.size(18.dp)) },
+                        onClick = { onSelect(level); open = false }
+                    )
+                }
+            }
+        }
+    }
+}
+
 @Composable
 fun SettingsScreen(
     onboarding: Boolean,
     onDone: () -> Unit,
+    onAccountDeleted: () -> Unit = {},
     vm: SettingsViewModel = viewModel()
 ) {
     val user by vm.user.collectAsState()
@@ -76,8 +134,11 @@ fun SettingsScreen(
     val customCats = remember { mutableStateListOf<String>() }
     var newCategory by remember { mutableStateOf("") }
     val vis = remember { mutableStateMapOf<String, Visibility>() }
+    var isPremium by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var showCategoryDialog by remember { mutableStateOf<String?>(null) }
+    var showDeleteDialog by remember { mutableStateOf(false) }
+    var deleteError by remember { mutableStateOf<String?>(null) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var lang by remember { mutableStateOf(LocaleManager.getLanguage(context)) }
@@ -89,6 +150,7 @@ fun SettingsScreen(
             currency = normalizeCurrency(u.currency)
             income = if (u.monthlyIncome == 0.0) "" else u.monthlyIncome.toString()
             isPercent = u.budgetIsPercent
+            isPremium = u.isPremium
             customCats.clear()
             customCats.addAll(u.customCategories)
             (CATEGORIAS + u.customCategories).forEach { cat ->
@@ -123,7 +185,7 @@ fun SettingsScreen(
             }
 
             // seletor de idioma, ao mudar grava e recria a activity para aplicar
-            Text(stringResource(R.string.settings_language), style = MaterialTheme.typography.titleMedium)
+            SectionTitle(Icons.Default.Language, stringResource(R.string.settings_language))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(
                     selected = lang == "pt",
@@ -187,7 +249,7 @@ fun SettingsScreen(
                 modifier = Modifier.fillMaxWidth()
             )
 
-            Text(stringResource(R.string.settings_fixed_expenses), style = MaterialTheme.typography.titleMedium)
+            SectionTitle(Icons.Default.PieChart, stringResource(R.string.settings_fixed_expenses))
             // modo percentagem ou valores fixos
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(
@@ -273,22 +335,26 @@ fun SettingsScreen(
                 }
             }
 
-            Text(stringResource(R.string.settings_visibility), style = MaterialTheme.typography.titleMedium)
-            Text(stringResource(R.string.settings_visibility_sub), style = MaterialTheme.typography.bodySmall)
+            SectionTitle(Icons.Default.Visibility, stringResource(R.string.settings_visibility))
+            Text(stringResource(R.string.settings_visibility_sub), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             PROFILE_FIELDS.forEach { field ->
-                Column {
-                    val labelRes = FIELD_LABELS[field]
-                    Text(if (labelRes != null) stringResource(labelRes) else field, style = MaterialTheme.typography.labelMedium)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Visibility.entries.forEach { level ->
-                            FilterChip(
-                                selected = vis[field] == level,
-                                onClick = { vis[field] = level },
-                                label = { Text(stringResource(visLabelRes(level))) }
-                            )
-                        }
-                    }
-                }
+                val labelRes = FIELD_LABELS[field]
+                VisibilityRow(
+                    label = if (labelRes != null) stringResource(labelRes) else field,
+                    value = vis[field] ?: Visibility.PUBLIC,
+                    onSelect = { vis[field] = it }
+                )
+            }
+
+            // premium simulado, so um toggle que desbloqueia as dicas
+            SectionTitle(Icons.Default.Star, stringResource(R.string.settings_premium))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(stringResource(R.string.settings_premium_sub), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                Switch(checked = isPremium, onCheckedChange = { isPremium = it })
             }
 
             error?.let {
@@ -307,7 +373,7 @@ fun SettingsScreen(
                         else -> {
                             error = null
                             val visMap = vis.mapValues { it.value.name }
-                            vm.save(name, currency, inc, fixedMap, isPercent, customCats.toList(), visMap, onDone)
+                            vm.save(name, currency, inc, fixedMap, isPercent, customCats.toList(), visMap, isPremium, onDone)
                         }
                     }
                 },
@@ -316,13 +382,40 @@ fun SettingsScreen(
                 Text(if (onboarding) stringResource(R.string.settings_start) else stringResource(R.string.save))
             }
 
-            // botao de teste para simular passagem de mes
-            if (BuildConfig.DEBUG) {
+            // botao de teste para simular passagem de mes, so com modo dev ligado
+            if (user?.isDev == true) {
                 OutlinedButton(onClick = { vm.advanceMonth() }, modifier = Modifier.fillMaxWidth()) {
-                    Text("DEV: Avançar 1 mês")
+                    Text(stringResource(R.string.dev_advance_month))
+                }
+            }
+
+            // apagar conta, so depois do onboarding
+            if (!onboarding) {
+                deleteError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                OutlinedButton(
+                    onClick = { showDeleteDialog = true },
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(stringResource(R.string.settings_delete_account))
                 }
             }
         }
+    }
+
+    if (showDeleteDialog) {
+        AlertDialog(
+            onDismissRequest = { showDeleteDialog = false },
+            title = { Text(stringResource(R.string.settings_delete_account)) },
+            text = { Text(stringResource(R.string.settings_delete_account_confirm)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    showDeleteDialog = false
+                    vm.deleteAccount(onDone = onAccountDeleted, onError = { deleteError = it })
+                }) { Text(stringResource(R.string.settings_delete_account)) }
+            },
+            dismissButton = { TextButton(onClick = { showDeleteDialog = false }) { Text(stringResource(R.string.cancel)) } }
+        )
     }
 
     showCategoryDialog?.let { cat ->

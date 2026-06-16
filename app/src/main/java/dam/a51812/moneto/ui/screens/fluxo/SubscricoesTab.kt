@@ -7,6 +7,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -14,12 +15,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dam.a51812.moneto.R
 import dam.a51812.moneto.model.Periodicity
 import dam.a51812.moneto.model.Subscription
+import dam.a51812.moneto.ui.IconBubble
 import dam.a51812.moneto.ui.categoryLabel
 import dam.a51812.moneto.ui.periodicityLabel
 
@@ -42,8 +45,20 @@ fun SubscricoesTab(vm: FluxoViewModel = viewModel()) {
         ) {
             item {
                 val totalMensal = subs.sumOf { it.monthlyValue() }
-                Text(stringResource(R.string.subs_monthly_total, String.format("%.2f", totalMensal), user?.currency ?: "€"),
-                    style = MaterialTheme.typography.titleMedium)
+                // card com o total mensal das subscricoes
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+                ) {
+                    Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                        IconBubble(Icons.Default.Autorenew, color = MaterialTheme.colorScheme.primary, iconColor = MaterialTheme.colorScheme.onPrimary)
+                        Spacer(Modifier.width(12.dp))
+                        Text(stringResource(R.string.subs_monthly_total, String.format("%.2f", totalMensal), user?.currency ?: "€"),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer)
+                    }
+                }
                 Spacer(Modifier.height(8.dp))
             }
             items(subs) { sub ->
@@ -67,20 +82,24 @@ fun SubscricoesTab(vm: FluxoViewModel = viewModel()) {
 
 @Composable
 fun SubscriptionItem(sub: Subscription, currency: String, onDelete: () -> Unit) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    Card(modifier = Modifier.fillMaxWidth(), elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)) {
         Row(
             modifier = Modifier.padding(12.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
+            IconBubble(Icons.Default.Autorenew)
+            Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text(sub.name, style = MaterialTheme.typography.bodyLarge)
+                Text(sub.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                 // mostra a categoria se tiver
-                Text(periodicityLabel(sub.periodicity) + (sub.expenseCategory?.let { " • ${categoryLabel(it)}" } ?: ""), style = MaterialTheme.typography.labelSmall)
+                Text(periodicityLabel(sub.periodicity) + (sub.expenseCategory?.let { " • ${categoryLabel(it)}" } ?: ""),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Text("${String.format("%.2f", sub.amount)} $currency")
+            Text("${String.format("%.2f", sub.amount)} $currency", fontWeight = FontWeight.Bold)
             IconButton(onClick = onDelete) {
-                Icon(Icons.Default.Delete, stringResource(R.string.delete))
+                Icon(Icons.Default.Delete, stringResource(R.string.delete), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

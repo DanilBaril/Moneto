@@ -1,0 +1,27 @@
+[debug] [2026-06-16T12:10:48.184Z] ----------------------------------------------------------------------
+[debug] [2026-06-16T12:10:48.185Z] Command:       /usr/bin/node /sessions/gracious-great-hawking/.npm/_npx/ba4f1959e38407b5/node_modules/.bin/firebase deploy --only firestore:rules --project damtut-fadbb
+[debug] [2026-06-16T12:10:48.185Z] CLI Version:   15.20.0
+[debug] [2026-06-16T12:10:48.186Z] Platform:      linux
+[debug] [2026-06-16T12:10:48.186Z] Node Version:  v22.22.3
+[debug] [2026-06-16T12:10:48.186Z] Time:          Tue Jun 16 2026 12:10:48 GMT+0000 (Coordinated Universal Time)
+[debug] [2026-06-16T12:10:48.186Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-06-16T12:10:48.188Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2026-06-16T12:10:48.966Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-06-16T12:10:48.979Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 403
+[debug] [2026-06-16T12:10:48.979Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json "Connection blocked by network allowlist"
+[warn] ⚠  Unable to fetch the CLI MOTD and remote config. This is not a fatal error, but may indicate an issue with your network connection. 
+[debug] [2026-06-16T12:10:48.980Z] Failed to fetch MOTD FirebaseError: Unable to parse JSON: SyntaxError: Unexpected token 'C', "Connection"... is not valid JSON
+[debug] [2026-06-16T12:10:49.002Z] Error: Connection blocked by network allowlist
+    at Gaxios._request (/sessions/gracious-great-hawking/.npm/_npx/ba4f1959e38407b5/node_modules/gaxios/build/src/gaxios.js:142:23)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async GoogleToken._GoogleToken_requestToken (/sessions/gracious-great-hawking/.npm/_npx/ba4f1959e38407b5/node_modules/gtoken/build/src/index.js:241:19)
+    at async GoogleToken._GoogleToken_getTokenAsync (/sessions/gracious-great-hawking/.npm/_npx/ba4f1959e38407b5/node_modules/gtoken/build/src/index.js:160:16)
+    at async JWT.refreshTokenNoCache (/sessions/gracious-great-hawking/.npm/_npx/ba4f1959e38407b5/node_modules/google-auth-library/build/src/auth/jwtclient.js:173:23)
+    at async JWT.refreshAccessTokenAsync (/sessions/gracious-great-hawking/.npm/_npx/ba4f1959e38407b5/node_modules/google-auth-library/build/src/auth/oauth2client.js:247:19)
+    at async JWT.getAccessTokenAsync (/sessions/gracious-great-hawking/.npm/_npx/ba4f1959e38407b5/node_modules/google-auth-library/build/src/auth/oauth2client.js:276:23)
+    at async GoogleAuth.getAccessToken (/sessions/gracious-great-hawking/.npm/_npx/ba4f1959e38407b5/node_modules/google-auth-library/build/src/auth/googleauth.js:723:17)
+    at async autoAuth (/sessions/gracious-great-hawking/.npm/_npx/ba4f1959e38407b5/node_modules/firebase-tools/lib/requireAuth.js:28:19)
+    at async requireAuth (/sessions/gracious-great-hawking/.npm/_npx/ba4f1959e38407b5/node_modules/firebase-tools/lib/requireAuth.js:90:20)
+[error] 
+[error] Error: Failed to authenticate, have you run firebase login?

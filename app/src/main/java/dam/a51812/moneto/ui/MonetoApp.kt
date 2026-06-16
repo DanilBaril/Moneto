@@ -1,21 +1,30 @@
 package dam.a51812.moneto.ui
 
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.AccountBalanceWallet
+import androidx.compose.material.icons.outlined.Savings
+import androidx.compose.material.icons.outlined.TrendingUp
 import androidx.compose.material3.*
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
+import kotlinx.coroutines.launch
 import dam.a51812.moneto.ui.navigation.MainTab
 import dam.a51812.moneto.ui.navigation.Screen
 import dam.a51812.moneto.ui.screens.auth.AuthScreen
 import dam.a51812.moneto.ui.screens.dividas.DividasScreen
 import dam.a51812.moneto.ui.screens.fluxo.FluxoScreen
 import dam.a51812.moneto.ui.screens.friends.FriendsScreen
+import dam.a51812.moneto.ui.screens.profile.MyProfileScreen
 import dam.a51812.moneto.ui.screens.profile.ProfileScreen
 import dam.a51812.moneto.ui.screens.poupancas.PoupancasScreen
 import dam.a51812.moneto.ui.screens.settings.SettingsScreen
@@ -44,6 +53,7 @@ fun MonetoApp(isLoggedIn: Boolean) {
         composable(Screen.Main.route) {
             MainScreen(
                 onNavigateToProfile = { userId -> navController.navigate(Screen.Profile.route(userId)) },
+                onNavigateToMyProfile = { navController.navigate(Screen.MyProfile.route) },
                 onNavigateToFriends = { navController.navigate(Screen.Friends.route) },
                 onNavigateToSettings = { navController.navigate(Screen.Settings.route(false)) },
                 onLogout = {
@@ -70,6 +80,11 @@ fun MonetoApp(isLoggedIn: Boolean) {
                     } else {
                         navController.popBackStack()
                     }
+                },
+                onAccountDeleted = {
+                    navController.navigate(Screen.Auth.route) {
+                        popUpTo(0) { inclusive = true }
+                    }
                 }
             )
         }
@@ -83,52 +98,67 @@ fun MonetoApp(isLoggedIn: Boolean) {
                 onBack = { navController.popBackStack() }
             )
         }
+        composable(Screen.MyProfile.route) {
+            MyProfileScreen(
+                onBack = { navController.popBackStack() },
+                onNavigateToSettings = { navController.navigate(Screen.Settings.route(false)) }
+            )
+        }
     }
 }
 
 @Composable
 fun MainScreen(
     onNavigateToProfile: (String) -> Unit,
+    onNavigateToMyProfile: () -> Unit,
     onNavigateToFriends: () -> Unit,
     onNavigateToSettings: () -> Unit,
     onLogout: () -> Unit
 ) {
     val tabs = listOf(MainTab.Fluxo, MainTab.Poupancas, MainTab.Dividas)
-    var selected by remember { mutableIntStateOf(0) }
+    val pagerState = rememberPagerState(pageCount = { tabs.size })
+    val selected = pagerState.currentPage
+    val scope = rememberCoroutineScope()
 
     Scaffold(
         bottomBar = {
-            NavigationBar {
+            NavigationBar(containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 8.dp) {
                 tabs.forEachIndexed { index, tab ->
+                    val active = selected == index
                     NavigationBarItem(
-                        selected = selected == index,
-                        onClick = { selected = index },
+                        selected = active,
+                        onClick = { scope.launch { pagerState.animateScrollToPage(index) } },
                         icon = {
+                            // icon cheio quando selecionado, contorno quando nao
                             Icon(
                                 imageVector = when (tab) {
-                                    MainTab.Fluxo -> Icons.Default.TrendingUp
-                                    MainTab.Poupancas -> Icons.Default.Savings
-                                    MainTab.Dividas -> Icons.Default.AccountBalanceWallet
+                                    MainTab.Fluxo -> if (active) Icons.Default.TrendingUp else Icons.Outlined.TrendingUp
+                                    MainTab.Poupancas -> if (active) Icons.Default.Savings else Icons.Outlined.Savings
+                                    MainTab.Dividas -> if (active) Icons.Default.AccountBalanceWallet else Icons.Outlined.AccountBalanceWallet
                                 },
                                 contentDescription = stringResource(tab.labelRes)
                             )
                         },
-                        label = { Text(stringResource(tab.labelRes)) }
+                        label = {
+                            Text(stringResource(tab.labelRes), fontWeight = if (active) FontWeight.Bold else FontWeight.Normal)
+                        }
                     )
                 }
             }
         }
     ) { padding ->
-        when (tabs[selected]) {
-            MainTab.Fluxo -> FluxoScreen(
-                modifier = Modifier.padding(padding),
-                onNavigateToProfile = onNavigateToProfile,
-                onNavigateToFriends = onNavigateToFriends,
-                onNavigateToSettings = onNavigateToSettings,
-                onLogout = onLogout
-            )
-            MainTab.Poupancas -> PoupancasScreen(modifier = Modifier.padding(padding))
-            MainTab.Dividas -> DividasScreen(modifier = Modifier.padding(padding))
+        HorizontalPager(state = pagerState, modifier = Modifier.padding(padding).fillMaxSize()) { page ->
+            when (tabs[page]) {
+                MainTab.Fluxo -> FluxoScreen(
+                    onNavigateToProfile = onNavigateToProfile,
+                    onNavigateToMyProfile = onNavigateToMyProfile,
+                    onNavigateToFriends = onNavigateToFriends,
+                    onNavigateToSettings = onNavigateToSettings,
+                    onLogout = onLogout
+                )
+                MainTab.Poupancas -> PoupancasScreen()
+                MainTab.Dividas -> DividasScreen()
+            }
         }
     }
 }

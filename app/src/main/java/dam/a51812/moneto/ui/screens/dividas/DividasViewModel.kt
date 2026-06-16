@@ -28,6 +28,14 @@ class DividasViewModel(app: Application) : AndroidViewModel(app) {
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
+    // amigos aceites, para o picker ao criar divida
+    val friends = userRepo.observeFriendships(userRepo.currentUserId ?: "")
+        .map { list ->
+            val ids = list.filter { it.status == FriendshipStatus.FRIEND }.map { it.otherId(userId) }
+            if (ids.isEmpty()) emptyList() else userRepo.getFriends(ids)
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
     fun addDebt(personName: String, amount: Double, type: DebtType, date: Long, note: String) {
         viewModelScope.launch {
             debtRepo.saveDebt(Debt(userId = userId, personName = personName, totalAmount = amount, type = type, date = date, note = note))
